@@ -21,6 +21,12 @@ If you use a CSS class that no archived page used before, add its rules to `site
 
 ## Deploy
 
-Copy `site/` into the main site's build output, then add the redirects for old translated links such as `/fr/2019/`:
+Changes pushed here do not go live by themselves. The main site uses one fixed commit of this repo, so to publish a change:
+
+1. Push it to `main` here and copy the full commit SHA (`git rev-parse HEAD`).
+2. In [nairuby/rubyconf.africa](https://github.com/nairuby/rubyconf.africa), open `.github/workflows/deploy.yml` and set `ref` under "Fetch archived conferences" to that SHA.
+3. Open a pull request there. The change goes live when it is merged and deployed.
+
+The deploy does the following, which you can also run by hand. Copy `site/` into the main site's build output, then add the redirects for old translated links such as `/fr/2019/`:
 
     python3 tools/redirects.py site OUTPUT_DIR
